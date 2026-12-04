@@ -5,16 +5,16 @@ import { GraduationCapIcon } from "./ui/Icons";
 
 export default function Education() {
   return (
-    <Section id="education" eyebrow="Background" title="Education">
+    <Section id="education" index="05" eyebrow="Background" title="Education">
       <div className="space-y-4">
         {education.map((edu, i) => (
-          <Reveal key={edu.degree} delay={i * 80} as="article">
-            <div className="gradient-border glass flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-soft p-6">
-              <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-2">
+          <Reveal key={edu.degree} delay={i * 100} as="article" variant={i % 2 ? "right" : "left"}>
+            <div className="spotlight gradient-border glass group flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-soft p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+              <div className="flex min-w-0 items-center gap-4">
+                <span className="icon-pop grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-2">
                   <GraduationCapIcon width={22} height={22} />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-semibold">{edu.degree}</h3>
                   <p className="text-sm text-muted">{edu.school}</p>
                 </div>

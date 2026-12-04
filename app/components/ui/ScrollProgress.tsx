@@ -1,27 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
-/** Thin gradient bar pinned to the top that fills as the page scrolls. */
+/**
+ * Thin gradient bar pinned to the top that fills as the page scrolls.
+ * Where CSS scroll timelines are supported the browser drives it entirely
+ * (see `.scroll-progress` in globals.css); elsewhere a passive listener
+ * writes the transform directly — no React state, so no re-renders.
+ */
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
+    if (CSS.supports("animation-timeline: scroll()")) return;
+    const bar = barRef.current;
+    if (!bar) return;
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const height = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(height > 0 ? (scrollTop / height) * 100 : 0);
+      const p = height > 0 ? window.scrollY / height : 0;
+      bar.style.transform = `scaleX(${p})`;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent">
+    <div className="fixed inset-x-0 top-0 z-50 h-[3px]" aria-hidden>
       <div
-        className="h-full origin-left bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3 transition-[width] duration-150 ease-out"
-        style={{ width: `${progress}%` }}
+        ref={barRef}
+        className="scroll-progress h-full w-full bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3"
       />
     </div>
   );

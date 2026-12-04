@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { profile } from "../data/resume";
 import Reveal from "./ui/Reveal";
 import {
@@ -70,46 +71,60 @@ export default function Contact() {
       className="relative z-10 mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28"
     >
       <Reveal>
-        <div className="gradient-border glass relative overflow-hidden rounded-3xl border border-border-soft p-8 text-center sm:p-14">
-          {/* soft glow */}
-          <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-accent-2/30 blur-[80px]" />
+        {/* Light beam travelling the card's edge; the inner surface is
+            opaque (background + card tint) so only the edge shows it. */}
+        <div
+          className="beam-border rounded-3xl p-[2px]"
+          style={
+            {
+              "--beam-radius": "1.5rem",
+              "--beam-speed": "12s",
+              "--beam-length": "280px",
+            } as CSSProperties
+          }
+        >
+        <div className="relative overflow-hidden rounded-[calc(1.5rem-2px)] bg-background px-5 py-10 text-center [background-image:linear-gradient(var(--card),var(--card))] sm:p-14">
+          {/* soft glows */}
+          <div className="animate-blob-1 pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-accent-2/30 blur-[80px]" />
+          <div className="animate-blob-2 pointer-events-none absolute bottom-0 right-10 h-32 w-32 rounded-full bg-accent-3/20 blur-[70px]" />
 
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent-2">
+          <span className="relative font-mono text-xs uppercase tracking-[0.25em] text-accent-2">
             Get in touch
           </span>
-          <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
+          <h2 className="relative mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">
             Let&apos;s build something{" "}
             <span className="gradient-text">amazing together</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted">
+          <p className="relative mx-auto mt-4 max-w-xl text-muted">
             Have a project in mind or a role to fill? I&apos;m currently open to
             new opportunities — reach out and let&apos;s talk.
           </p>
 
           <a
             href={`mailto:${profile.email}`}
-            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-7 py-3.5 text-sm font-medium text-white shadow-lg transition-transform hover:scale-105"
+            className="btn-shine group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3 px-7 py-3.5 text-sm font-medium text-white shadow-lg hover:scale-105"
           >
             Say hello
             <ArrowIcon className="transition-transform group-hover:translate-x-1" />
           </a>
 
-          <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
-            {channels.map(({ label, value, href, Icon }) => (
+          <div className="relative mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 sm:gap-4">
+            {channels.map(({ label, value, href, Icon }, i) => (
               <a
                 key={label}
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex flex-col items-center gap-2 rounded-2xl border border-border-soft bg-card p-5 transition-colors hover:border-accent-1"
+                className="spotlight pop group flex min-w-0 flex-col min-[420px]:max-sm:last:odd:col-span-2 items-center gap-2 rounded-2xl border border-border-soft bg-card p-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent-1 sm:p-5"
+                style={{ "--i": i } as CSSProperties}
               >
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-2">
+                <span className="icon-pop grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-2">
                   <Icon />
                 </span>
                 <span className="text-xs uppercase tracking-wider text-muted">
                   {label}
                 </span>
-                <span className="break-all text-sm font-medium transition-colors group-hover:text-accent-2">
+                <span className="max-w-full break-words text-sm font-medium [overflow-wrap:anywhere] transition-colors group-hover:text-accent-2">
                   {value}
                 </span>
                 {href.startsWith("http") && (
@@ -120,6 +135,7 @@ export default function Contact() {
               </a>
             ))}
           </div>
+        </div>
         </div>
       </Reveal>
     </section>

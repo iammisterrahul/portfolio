@@ -9,12 +9,14 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Background from "./components/ui/Background";
 import ScrollProgress from "./components/ui/ScrollProgress";
+import PointerEffects from "./components/ui/PointerEffects";
 
 export default function Home() {
   return (
     <>
       <ScrollProgress />
       <Background />
+      <PointerEffects />
       <Navbar />
       <main>
         <Hero />
