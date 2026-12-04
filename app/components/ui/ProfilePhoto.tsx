@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { CameraIcon } from "./Icons";
+import { useState, type CSSProperties } from "react";
+import { AtomIcon, CameraIcon, CodeIcon, LinkIcon, TriangleIcon } from "./Icons";
 
 type ProfilePhotoProps = {
   /** Portrait for the dark theme (dark background). */
@@ -54,9 +54,41 @@ export default function ProfilePhoto({
     <div className="group relative aspect-[4/5] w-full">
       {/* Glow */}
       <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-accent-1 via-accent-2 to-accent-3 opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-70" />
-      {/* Frame — tinted per theme so each portrait's own background blends
-          into it while the image loads and at the rounded corners. */}
-      <div className="gradient-border relative h-full w-full overflow-hidden rounded-[2rem] border border-border-soft bg-gradient-to-b from-white to-[#f1f0f6] dark:from-[#12121a] dark:to-[#05050a]">
+
+      {/* Floating tech chips (decorative; hidden on small screens where
+          they'd crowd the portrait or overflow the viewport). */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-20 hidden sm:block">
+        {[
+          { label: "React", Icon: AtomIcon, pos: "-left-10 top-[12%]", delay: 0 },
+          { label: "Next.js", Icon: TriangleIcon, pos: "-right-8 top-[38%]", delay: 900 },
+          { label: "Web3", Icon: LinkIcon, pos: "-left-6 bottom-[14%]", delay: 1800 },
+          { label: "TypeScript", Icon: CodeIcon, pos: "-right-4 -top-3", delay: 2600 },
+        ].map(({ label, Icon, pos, delay }) => (
+          <span
+            key={label}
+            className={`animate-bob absolute ${pos} inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-background/90 px-3 py-1.5 font-mono text-xs font-medium text-foreground shadow-lg`}
+            style={{ "--d": `${delay}ms` } as CSSProperties}
+          >
+            <Icon width={13} height={13} className="text-accent-2" />
+            {label}
+          </span>
+        ))}
+      </div>
+
+      {/* Frame — a light beam travels its edge. The inner surface is tinted
+          per theme so each portrait's own background blends into it while
+          the image loads and at the rounded corners. */}
+      <div
+        className="beam-border relative h-full w-full rounded-[2rem] p-[2px]"
+        style={
+          {
+            "--beam-radius": "2rem",
+            "--beam-speed": "8s",
+            "--beam-length": "180px",
+          } as CSSProperties
+        }
+      >
+      <div className="relative h-full w-full overflow-hidden rounded-[calc(2rem-2px)] bg-gradient-to-b from-white to-[#f1f0f6] dark:from-[#12121a] dark:to-[#05050a]">
         {variants.map(({ key, src: variantSrc, show, showBox, preload }) =>
           failed[variantSrc] ? (
             <div
@@ -93,6 +125,7 @@ export default function ProfilePhoto({
             />
           )
         )}
+      </div>
       </div>
     </div>
   );

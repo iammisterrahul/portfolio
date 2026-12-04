@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navLinks, profile } from "../data/resume";
 import ThemeToggle from "./ui/ThemeToggle";
 
@@ -8,6 +8,16 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const linksRef = useRef<HTMLDivElement | null>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+
+  // Slide the highlight pill under the active link.
+  useLayoutEffect(() => {
+    const el = linksRef.current?.querySelector<HTMLElement>(
+      `a[href="${active}"]`
+    );
+    setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+  }, [active]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -46,27 +56,36 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#home" className="group flex items-center gap-2 font-mono text-sm font-bold">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent-1 to-accent-3 text-white shadow-lg">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent-1 to-accent-3 text-white shadow-lg transition-transform duration-500 group-hover:rotate-[360deg]">
             RR
           </span>
-          <span className="hidden gradient-text sm:inline">{profile.name}</span>
+          <span className="hidden gradient-text sm:inline md:hidden lg:inline">{profile.name}</span>
         </a>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-1 md:flex">
+        <div ref={linksRef} className="relative hidden items-center gap-1 md:flex">
+          <span
+            aria-hidden
+            className={`absolute inset-y-0 left-0 rounded-full border border-border-soft bg-card transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              pill ? "opacity-100" : "opacity-0"
+            }`}
+            style={
+              pill
+                ? { transform: `translateX(${pill.x}px)`, width: pill.w }
+                : undefined
+            }
+          />
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={`rounded-full px-4 py-2 text-sm transition-colors ${
+              aria-current={active === link.href ? "true" : undefined}
+              className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
                 active === link.href
                   ? "text-foreground"
                   : "text-muted hover:text-foreground"
               }`}
             >
-              {active === link.href && (
-                <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-accent-2 align-middle" />
-              )}
               {link.label}
             </a>
           ))}
@@ -76,7 +95,7 @@ export default function Navbar() {
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden rounded-full bg-gradient-to-r from-accent-1 to-accent-3 px-4 py-2 text-sm font-medium text-white shadow-lg transition-transform hover:scale-105 sm:inline-block"
+            className="btn-shine hidden rounded-full bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3 px-4 py-2 text-sm font-medium text-white shadow-lg hover:scale-105 sm:inline-block"
           >
             Let&apos;s talk
           </a>
@@ -112,17 +131,23 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-border-soft bg-background/95 backdrop-blur-xl transition-[max-height] duration-300 md:hidden ${
-          open ? "max-h-96 border-b" : "max-h-0"
+        className={`absolute inset-x-0 top-full border-b border-border-soft bg-background shadow-2xl transition-[opacity,transform,visibility] duration-300 ease-out md:hidden ${
+          open
+            ? "visible translate-y-0 opacity-100"
+            : "pointer-events-none invisible -translate-y-2 opacity-0"
         }`}
       >
         <div className="flex flex-col gap-1 px-5 py-4">
-          {navLinks.map((link) => (
+          {navLinks.map((link, i) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-card hover:text-foreground"
+              tabIndex={open ? undefined : -1}
+              style={{ transitionDelay: open ? `${i * 40 + 60}ms` : "0ms" }}
+              className={`rounded-lg px-3 py-2.5 text-sm transition-all duration-300 hover:bg-card hover:text-foreground ${
+                active === link.href ? "text-foreground" : "text-muted"
+              } ${open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"}`}
             >
               {link.label}
             </a>
@@ -130,6 +155,7 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setOpen(false)}
+            tabIndex={open ? undefined : -1}
             className="mt-2 rounded-lg bg-gradient-to-r from-accent-1 to-accent-3 px-3 py-2.5 text-center text-sm font-medium text-white"
           >
             Let&apos;s talk

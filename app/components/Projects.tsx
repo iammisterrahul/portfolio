@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { projects } from "../data/resume";
 import Badge from "./ui/Badge";
 import Reveal from "./ui/Reveal";
@@ -13,56 +14,87 @@ function domainOf(url: string) {
   }
 }
 
+/** Banner washes, cycled per card so the grid feels varied. */
+const banners = [
+  "from-accent-1/45 via-accent-2/25 to-accent-3/45",
+  "from-accent-3/45 via-accent-1/25 to-accent-2/45",
+  "from-accent-2/45 via-accent-3/25 to-accent-1/45",
+];
+
 export default function Projects() {
   return (
     <Section
       id="projects"
+      index="04"
       eyebrow="Selected work"
       title="Projects I've built"
       description="A selection of platforms and products I've designed and engineered — click any card to visit the live site."
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {projects.map((project, i) => (
           <Reveal key={project.name} delay={(i % 3) * 100} as="article">
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="gradient-border glass group flex h-full flex-col rounded-2xl border border-border-soft p-6 transition-transform duration-300 hover:-translate-y-1.5"
+              className="tilt spotlight gradient-border glass group flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft"
             >
-              <div className="mb-4 flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-lg font-bold text-foreground">
+              {/* Banner */}
+              <div className="relative flex h-28 items-end justify-between overflow-hidden p-5">
+                {/* Sliding colour wash */}
+                <div
+                  aria-hidden
+                  className={`animate-drift absolute inset-y-0 left-0 w-[200%] bg-gradient-to-r ${banners[i % banners.length]}`}
+                  style={{ animationDelay: `${-i * 1.5}s` } as CSSProperties}
+                />
+                {/* dotted texture */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 opacity-30 [background-image:radial-gradient(var(--foreground)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
+                />
+                <span className="icon-pop relative grid h-14 w-14 place-items-center rounded-2xl border border-white/20 bg-background/70 text-2xl font-bold text-foreground shadow-lg">
                   {project.name.charAt(0)}
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="relative flex items-center gap-2">
                   {project.freelance && (
-                    <span className="rounded-full border border-accent-2/40 bg-accent-2/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-2">
+                    <span className="rounded-full border border-accent-2/40 bg-background/70 px-2.5 py-0.5 text-[11px] font-medium text-accent-2">
                       Freelance
                     </span>
                   )}
-                  <ArrowIcon className="-rotate-45 text-muted opacity-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-2 group-hover:opacity-100" />
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-background/80 transition-colors group-hover:bg-foreground group-hover:text-background">
+                    <ArrowIcon
+                      width={15}
+                      height={15}
+                      className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                    />
+                  </span>
                 </div>
               </div>
 
-              <h3 className="text-lg font-semibold transition-colors group-hover:text-accent-2">
-                {project.name}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-                {project.description}
-              </p>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="text-lg font-semibold transition-colors group-hover:text-accent-2">
+                  {project.name}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  {project.description}
+                </p>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <Badge key={tag} className="text-xs">
-                    {tag}
-                  </Badge>
-                ))}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Badge key={tag} className="text-xs">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+
+                <span className="mt-4 inline-flex items-center gap-1.5 border-t border-border-soft pt-4 font-mono text-xs text-muted transition-colors group-hover:text-accent-3">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-3 opacity-60" />
+                    <span className="relative h-1.5 w-1.5 rounded-full bg-accent-3" />
+                  </span>
+                  {domainOf(project.url)}
+                </span>
               </div>
-
-              <span className="mt-4 inline-flex items-center gap-1.5 border-t border-border-soft pt-4 font-mono text-xs text-muted transition-colors group-hover:text-accent-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-3" />
-                {domainOf(project.url)}
-              </span>
 
               {/* Announced by screen readers; keeps the accessible name a
                   superset of the visible text (WCAG 2.5.3 Label in Name). */}

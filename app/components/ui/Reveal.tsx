@@ -8,6 +8,8 @@ type RevealProps = {
   delay?: number;
   className?: string;
   as?: "div" | "li" | "section" | "article" | "span";
+  /** Entrance direction. Defaults to a slide up. */
+  variant?: "up" | "left" | "right" | "scale";
 };
 
 /**
@@ -19,6 +21,7 @@ export default function Reveal({
   delay = 0,
   className = "",
   as: Tag = "div",
+  variant = "up",
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
@@ -44,6 +47,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref as never}
+      data-variant={variant === "up" ? undefined : variant}
       className={`reveal ${visible ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
