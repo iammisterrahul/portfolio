@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { projects } from "../data/resume";
 import Badge from "./ui/Badge";
 import Reveal from "./ui/Reveal";
@@ -39,29 +40,55 @@ export default function Projects() {
               rel="noopener noreferrer"
               className="tilt spotlight gradient-border glass group flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft"
             >
-              {/* Banner */}
-              <div className="relative flex h-28 items-end justify-between overflow-hidden p-5">
-                {/* Sliding colour wash */}
-                <div
-                  aria-hidden
-                  className={`animate-drift absolute inset-y-0 left-0 w-[200%] bg-gradient-to-r ${banners[i % banners.length]}`}
-                  style={{ animationDelay: `${-i * 1.5}s` } as CSSProperties}
-                />
-                {/* dotted texture */}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-30 [background-image:radial-gradient(var(--foreground)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
-                />
-                <span className="icon-pop relative grid h-14 w-14 place-items-center rounded-2xl border border-white/20 bg-background/70 text-2xl font-bold text-foreground shadow-lg">
-                  {project.name.charAt(0)}
+              {/* Banner: the live site's screenshot when there is one,
+                  otherwise an illustrated colour wash. Same 16:10 frame either
+                  way so the grid stays even. */}
+              <div className="relative flex aspect-[16/10] items-end justify-between overflow-hidden border-b border-border-soft p-4">
+                {project.image ? (
+                  <>
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ?? `${project.name} homepage`}
+                      fill
+                      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 92vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                    />
+                  </>
+                ) : (
+                  <>
+                    {/* Sliding colour wash */}
+                    <div
+                      aria-hidden
+                      className={`animate-drift absolute inset-y-0 left-0 w-[200%] bg-gradient-to-r ${banners[i % banners.length]}`}
+                      style={{ animationDelay: `${-i * 1.5}s` } as CSSProperties}
+                    />
+                    {/* dotted texture */}
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 opacity-30 [background-image:radial-gradient(var(--foreground)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
+                    />
+                  </>
+                )}
+                <span
+                  className={
+                    project.image
+                      ? "relative"
+                      : "icon-pop relative grid h-14 w-14 place-items-center rounded-2xl border border-white/20 bg-background/70 text-2xl font-bold text-foreground shadow-lg"
+                  }
+                >
+                  {project.image ? null : project.name.charAt(0)}
                 </span>
                 <div className="relative flex items-center gap-2">
                   {project.freelance && (
-                    <span className="rounded-full border border-accent-2/40 bg-background/70 px-2.5 py-0.5 text-[11px] font-medium text-accent-2">
+                    <span className="rounded-full border border-accent-2/40 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-accent-2 backdrop-blur-sm">
                       Freelance
                     </span>
                   )}
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-background/80 transition-colors group-hover:bg-foreground group-hover:text-background">
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-background/85 backdrop-blur-sm transition-colors group-hover:bg-foreground group-hover:text-background">
                     <ArrowIcon
                       width={15}
                       height={15}
