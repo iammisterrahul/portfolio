@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
-import { profile, stats } from "../data/resume";
+import { profile, resumeUrl, stats } from "../data/resume";
 import CountUp from "./ui/CountUp";
 import ProfilePhoto from "./ui/ProfilePhoto";
 import {
   ArrowIcon,
+  DownloadIcon,
   HandWaveIcon,
   LinkedInIcon,
   MailIcon,
@@ -41,7 +42,7 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                 </span>
-                Available for new opportunities
+                {profile.availability}
               </span>
             </div>
           )}
@@ -98,7 +99,7 @@ export default function Hero() {
             className="enter mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
             style={d(280)}
           >
-            {profile.summary}
+            {profile.tagline}
           </p>
 
           <div
@@ -123,6 +124,22 @@ export default function Hero() {
               />
               Get in touch
             </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-border-soft bg-card px-6 py-3 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-accent-1"
+              >
+                <DownloadIcon
+                  width={16}
+                  height={16}
+                  className="transition-transform group-hover:translate-y-0.5"
+                />
+                Download resume
+                <span className="sr-only">(PDF, opens in a new tab)</span>
+              </a>
+            )}
           </div>
 
           <div
@@ -132,6 +149,7 @@ export default function Hero() {
             <span className="inline-flex items-center gap-1.5">
               <PinIcon width={15} height={15} /> {profile.location}
             </span>
+            <span>{profile.workPreference}</span>
             <a
               href={profile.linkedin}
               target="_blank"

@@ -4,7 +4,6 @@ import {
   LinkedInIcon,
   MailIcon,
   WhatsAppIcon,
-  XIcon,
 } from "./ui/Icons";
 
 const phoneDigits = profile.phone.replace(/\D/g, "");
@@ -14,7 +13,6 @@ const socials = [
   { label: "WhatsApp", href: `https://wa.me/${phoneDigits}`, Icon: WhatsAppIcon },
   { label: "LinkedIn", href: profile.linkedin, Icon: LinkedInIcon },
   { label: "GitHub", href: profile.github, Icon: GitHubIcon },
-  { label: "X (Twitter)", href: profile.twitter, Icon: XIcon },
 ].filter((s) => s.href);
 
 export default function Footer() {

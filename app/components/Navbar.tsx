@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { navLinks, profile } from "../data/resume";
+import { navLinks, profile, resumeUrl } from "../data/resume";
+import { DownloadIcon } from "./ui/Icons";
 import ThemeToggle from "./ui/ThemeToggle";
 
 export default function Navbar() {
@@ -93,6 +94,19 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download resume (PDF, opens in a new tab)"
+              title="Download resume"
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-border-soft bg-card px-3 text-sm text-muted transition-colors hover:border-accent-1 hover:text-foreground sm:inline-flex"
+            >
+              <DownloadIcon width={15} height={15} />
+              <span className="hidden lg:inline">Resume</span>
+            </a>
+          )}
           <a
             href="#contact"
             className="btn-shine hidden rounded-full bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3 px-4 py-2 text-sm font-medium text-white shadow-lg hover:scale-105 sm:inline-block"
@@ -160,6 +174,20 @@ export default function Navbar() {
           >
             Let&apos;s talk
           </a>
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              tabIndex={open ? undefined : -1}
+              className="flex items-center justify-center gap-2 rounded-lg border border-border-soft px-3 py-2.5 text-sm font-medium"
+            >
+              <DownloadIcon width={15} height={15} />
+              Download resume
+              <span className="sr-only">(PDF, opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </div>
     </header>

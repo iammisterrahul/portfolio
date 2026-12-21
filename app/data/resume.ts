@@ -2,28 +2,49 @@ export const profile = {
   name: "Rahul Rajan",
   title: "Senior Frontend Developer",
   stack: "React.js · Next.js · TypeScript",
-  location: "Thrissur, Kerala, India",
-  city: "Thrissur",
-  region: "Kerala",
+  location: "Bengaluru, India (from Jan 2027)",
+  city: "Bengaluru",
+  region: "Karnataka",
+  /** Shown in the hero badge and contact section. */
+  availability: "Available from Jan 2027",
+  workPreference: "Open to Remote and UAE / Qatar / Kuwait / Oman",
   country: "IN",
   phone: "+91 8469666988",
   email: "vattamparambilrahulrajan@gmail.com",
   linkedin: "https://linkedin.com/in/rahul-rajan117",
   linkedinLabel: "linkedin.com/in/rahul-rajan117",
-  // Set these to enable the links (leave empty to hide). Full URLs.
+  // Set to enable the link (leave empty to hide). Full URL.
   github: "https://github.com/iammisterrahul",
   githubLabel: "github.com/iammisterrahul",
-  twitter: "",
-  twitterLabel: "",
+  /** Short intro for the hero; the full summary is in About. */
+  tagline:
+    "5+ years building production web apps with React.js, Next.js and TypeScript: enterprise CRMs, SaaS products, an LLM platform MVP and a Web3 platform built from scratch. Former frontend team lead of 5 developers.",
   summary:
-    "Frontend developer with 5+ years of experience building scalable, interactive web applications with React.js, Next.js, TypeScript, JavaScript (ES6+), HTML5 and CSS3. I build reusable, maintainable component architectures, work closely with backend teams on API integration, and tune applications for fast loading and responsiveness. I have delivered enterprise CRM, SaaS, AI and fintech products, including one built from scratch.",
+    "Frontend developer with 5+ years of experience building production web apps with React.js, Next.js and TypeScript, including enterprise CRMs, SaaS products, an LLM platform MVP and a Web3 platform built from scratch. Former frontend team lead of 5 developers. Strong on reusable component architecture, API and payment integrations, and performance. Before software, 5 years in operations (shop-floor management, purchasing, inventory), which brings a practical, client- and deadline-focused approach.",
   /**
-   * Hero portrait, one per theme — the two files are the same illustration on
-   * different backgrounds, so each blends into its own theme's frame.
+   * Hero portrait, one per theme — the same photo on a dark and a light
+   * background, so each blends into its own theme's frame.
    */
-  photo: "/rahul-rajan.png",
+  photo: "/rahul-rajan.webp",
   photoLight: "/rahul-rajan-light.webp",
+  /** JPEG copy for link previews and structured data (no WebP support there). */
+  photoOg: "/rahul-rajan-og.jpg",
+  /**
+   * Google Docs resume: paste the doc's share link (or just its ID). The site
+   * links to Google's PDF export, so visitors always get the doc's current
+   * version. The doc must be shared as "Anyone with the link can view".
+   * Leave empty to hide every "Download resume" button.
+   */
+  resumeGoogleDoc: "",
 } as const;
+
+/** PDF download URL for the Google Docs resume, or "" when none is set. */
+export const resumeUrl = (() => {
+  const raw: string = profile.resumeGoogleDoc.trim();
+  if (!raw) return "";
+  const id = raw.match(/\/d\/([\w-]+)/)?.[1] ?? raw;
+  return `https://docs.google.com/document/d/${id}/export?format=pdf`;
+})();
 
 /**
  * Site-wide config used for SEO (canonical URLs, Open Graph, sitemap, etc.).
@@ -31,7 +52,7 @@ export const profile = {
  * fallback below is only a placeholder for local development.
  */
 export const siteConfig = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rahulrajan.dev").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rahulrajan.com").replace(
     /\/$/,
     "",
   ),
@@ -56,36 +77,54 @@ export const skills: SkillGroup[] = [
     items: [
       "React.js",
       "Next.js (SSR/SSG)",
-      "JavaScript (ES6+)",
       "TypeScript",
+      "JavaScript (ES6+)",
       "HTML5",
       "CSS3",
+      "i18n (multilingual Next.js)",
       "Vue.js",
     ],
   },
   {
-    category: "State & Data",
-    items: ["Redux", "REST APIs", "Supabase", "PostgreSQL", "Push notifications"],
+    category: "State & Forms",
+    items: ["Redux", "Zustand", "TanStack Query", "React Hook Form + Zod"],
   },
   {
-    category: "Styling & UI",
-    items: ["Tailwind CSS", "Material UI", "Next UI", "Bootstrap", "Figma"],
+    category: "UI",
+    items: [
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Material UI",
+      "Framer Motion",
+      "Responsive & cross-browser",
+      "Figma",
+    ],
   },
   {
-    category: "Backend",
-    items: ["Node.js", "Express.js", "Python"],
-  },
-  {
-    category: "DevOps & Cloud",
-    items: ["Git", "GitHub", "GitLab", "Bitbucket", "CI/CD pipelines", "AWS (EC2)"],
+    category: "Backend & Data",
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "WebSockets (Socket.io)",
+      "PostgreSQL / Supabase",
+      "MongoDB",
+      "MySQL",
+      "Payment gateways",
+      "Webhooks",
+    ],
   },
   {
     category: "Performance",
-    items: ["Lighthouse audits", "Code splitting", "Lazy loading", "Chrome DevTools"],
+    items: ["Lighthouse audits", "Code splitting", "Lazy loading", "Chrome DevTools profiling"],
   },
   {
-    category: "Ways of working",
-    items: ["Agile / Scrum", "Jira", "Code reviews", "Claude Code", "Copilot", "Cursor"],
+    category: "Tools",
+    items: ["Git", "CI/CD", "Docker", "Vercel", "AWS EC2", "Jira", "Agile / Scrum"],
+  },
+  {
+    category: "AI coding tools",
+    items: ["Claude Code", "Cursor", "Copilot"],
   },
   {
     category: "Web3",
@@ -101,11 +140,13 @@ export const marqueeSkills: string[] = [
   "Node.js",
   "Tailwind CSS",
   "Web3.js",
-  "Smart Contracts",
-  "Express.js",
-  "Material UI",
-  "Python",
-  "Figma",
+  "TanStack Query",
+  "Zustand",
+  "shadcn/ui",
+  "Framer Motion",
+  "Socket.io",
+  "PostgreSQL",
+  "Docker",
   "REST APIs",
 ];
 
@@ -122,12 +163,12 @@ export const experience: Experience[] = [
     role: "React Developer",
     company: "Niiyo Technology",
     mode: "Remote",
-    period: "Jun 2025 – Present",
+    period: "Jun 2025 – Dec 2026",
     points: [
-      "Develop and maintain enterprise products: Neem Connect (web platform and CRM) and CTS CRM, using React.js and Next.js.",
-      "Built scalable, reusable UI modules that are shared across product areas.",
+      "Built and maintained two enterprise products, Neem Connect (web platform and CRM) and CTS CRM, in React.js and Next.js.",
+      "Created reusable UI modules shared across both products, cutting repeated one-off code.",
       "Integrated payment gateways end to end with the backend team.",
-      "Delivered AI-powered features and frontend improvements, from requirements to release.",
+      "Shipped AI-powered CRM features from requirements to release, turning client requests into technical tasks and delivering them in Agile sprints.",
     ],
   },
   {
@@ -136,9 +177,8 @@ export const experience: Experience[] = [
     mode: "Remote",
     period: "Dec 2024 – Feb 2025",
     points: [
-      "Built the MVP of an LLM deployment platform with Next.js and Tailwind CSS.",
-      "Designed a reusable component library as the base for a scalable frontend.",
-      "Worked with backend developers to integrate APIs, and improved performance and responsiveness.",
+      "Built the MVP frontend of an LLM deployment platform in Next.js and Tailwind CSS within a 3-month contract.",
+      "Set up the reusable component library the rest of the product was built on, and integrated the backend APIs.",
     ],
   },
   {
@@ -147,10 +187,9 @@ export const experience: Experience[] = [
     mode: "Thrissur, Kerala",
     period: "Dec 2023 – Nov 2024",
     points: [
-      "Developed responsive, high-performance web applications with React.js and Next.js.",
-      "Improved UI engagement by 25% with Tailwind CSS and UX best practices.",
-      "Ran performance work with Lighthouse audits and cross-browser testing.",
-      "Worked with UI/UX and backend teams to build designs pixel-perfect and integrate them cleanly.",
+      "Built responsive client web apps in React.js and Next.js, turning Figma designs into pixel-perfect, cross-browser UI.",
+      "Raised UI engagement by 25% with Tailwind CSS and UX best practices.",
+      "Led performance work with Lighthouse audits, code splitting and lazy loading.",
     ],
   },
   {
@@ -159,8 +198,8 @@ export const experience: Experience[] = [
     mode: "Dubai, UAE (Onsite)",
     period: "Jun 2023 – Oct 2023",
     points: [
-      "Built mazi.game, a real-time Web3 gaming platform, from scratch, owning both the frontend and backend architecture (Next.js, Node.js).",
-      "Built real-time interactions, wallet connections, NFT integration and on-chain operations, with a focus on application security.",
+      "Built mazi.game, a real-time Web3 gaming platform, from scratch, owning frontend and backend architecture (Next.js, Node.js).",
+      "Implemented real-time interactions, wallet connections, NFT integration and on-chain operations, with a focus on security.",
     ],
   },
   {
@@ -169,9 +208,8 @@ export const experience: Experience[] = [
     mode: "Ahmedabad, Gujarat",
     period: "Nov 2021 – Jun 2023",
     points: [
-      "Led the frontend team: guided developers, reviewed code and coordinated delivery with the backend and blockchain teams.",
-      "Built blockchain-based applications with React.js, Node.js, Python and Solidity.",
-      "Developed dashboards, REST APIs and decentralized authentication systems, and managed full-stack integrations.",
+      "Led a team of 5 frontend developers: guided developers, reviewed code and coordinated delivery with the backend and blockchain teams.",
+      "Built dashboards, REST APIs and decentralized authentication for blockchain products (React.js, Node.js, Django, Solidity).",
     ],
   },
   {
@@ -180,8 +218,29 @@ export const experience: Experience[] = [
     mode: "Surat, Gujarat",
     period: "Jun 2021 – Nov 2021",
     points: [
-      "Built reusable Vue.js components, integrated third-party APIs, and improved performance across devices.",
-      "Took part in Agile development and code reviews.",
+      "Built reusable Vue.js components and integrated third-party APIs in an Agile team with regular code reviews.",
+    ],
+  },
+];
+
+/** Pre-software career, shown compactly under the timeline. */
+export const earlierCareer: Experience[] = [
+  {
+    role: "Stock Analyst",
+    company: "Sumilon",
+    mode: "Surat, Gujarat",
+    period: "2020 – 2021",
+    points: [
+      "Tracked stock levels and kept inventory records; handled purchase orders and supplier follow-ups.",
+    ],
+  },
+  {
+    role: "Machine Shop Manager",
+    company: "Shiv Engineering Works",
+    period: "2016 – 2020",
+    points: [
+      "Ran daily shop-floor production and supervised workers and shifts.",
+      "Handled customer quotations and delivery schedules, vendor purchasing and inventory.",
     ],
   },
 ];
@@ -283,9 +342,9 @@ export const projects: Project[] = [
 
 export const education = [
   {
-    degree: "Bachelor's in Computer Application (BCA)",
+    degree: "Bachelor of Computer Applications (BCA)",
     school: "MKICS, Bharuch, Gujarat",
-    period: "May 2013 – April 2016",
+    period: "2013 – 2016",
   },
 ];
 
