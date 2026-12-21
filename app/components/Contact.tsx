@@ -1,15 +1,15 @@
 import type { CSSProperties } from "react";
-import { profile } from "../data/resume";
+import { profile, resumeUrl } from "../data/resume";
 import Reveal from "./ui/Reveal";
 import {
   ArrowIcon,
+  DownloadIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
   PinIcon,
   WhatsAppIcon,
-  XIcon,
 } from "./ui/Icons";
 
 const phoneDigits = profile.phone.replace(/\D/g, "");
@@ -18,7 +18,7 @@ const mapsQuery = encodeURIComponent(
 );
 
 // Every essential channel. Entries with an empty href are hidden, so
-// GitHub / X appear automatically once their URLs are set in resume.ts.
+// GitHub appears automatically once its URL is set in resume.ts.
 const channels = [
   {
     label: "Email",
@@ -49,12 +49,6 @@ const channels = [
     value: profile.githubLabel,
     href: profile.github,
     Icon: GitHubIcon,
-  },
-  {
-    label: "X (Twitter)",
-    value: profile.twitterLabel,
-    href: profile.twitter,
-    Icon: XIcon,
   },
   {
     label: "Location",
@@ -96,17 +90,37 @@ export default function Contact() {
             <span className="gradient-text">amazing together</span>
           </h2>
           <p className="relative mx-auto mt-4 max-w-xl text-muted">
-            Have a project in mind or a role to fill? I&apos;m currently open to
-            new opportunities — reach out and let&apos;s talk.
+            Have a project in mind or a role to fill? {profile.availability},{" "}
+            {profile.workPreference.charAt(0).toLowerCase() +
+              profile.workPreference.slice(1)}{" "}
+            — reach out and let&apos;s talk.
           </p>
 
-          <a
-            href={`mailto:${profile.email}`}
-            className="btn-shine group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3 px-7 py-3.5 text-sm font-medium text-white shadow-lg hover:scale-105"
-          >
-            Say hello
-            <ArrowIcon className="transition-transform group-hover:translate-x-1" />
-          </a>
+          <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`mailto:${profile.email}`}
+              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-1 via-accent-2 to-accent-3 px-7 py-3.5 text-sm font-medium text-white shadow-lg hover:scale-105"
+            >
+              Say hello
+              <ArrowIcon className="transition-transform group-hover:translate-x-1" />
+            </a>
+            {resumeUrl && (
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-border-soft bg-card px-7 py-3.5 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-accent-1"
+                >
+                  <DownloadIcon
+                    width={16}
+                    height={16}
+                    className="transition-transform group-hover:translate-y-0.5"
+                  />
+                  Download resume
+                  <span className="sr-only">(PDF, opens in a new tab)</span>
+                </a>
+              )}
+          </div>
 
           <div className="relative mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 sm:gap-4">
             {channels.map(({ label, value, href, Icon }, i) => (

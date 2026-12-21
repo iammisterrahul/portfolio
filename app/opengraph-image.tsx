@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile, siteConfig } from "./data/resume";
 
@@ -5,7 +7,11 @@ export const alt = siteConfig.ogImageAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  // Satori can't decode WebP, so the preview uses the JPEG copy.
+  const photo = await readFile(join(process.cwd(), "public", profile.photoOg));
+  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -20,8 +26,24 @@ export default function OpengraphImage() {
             "radial-gradient(1000px 500px at 15% -10%, #2a1758 0%, transparent 60%), radial-gradient(900px 600px at 100% 120%, #0b3b45 0%, transparent 55%), #08080c",
           color: "#ededf2",
           fontFamily: "sans-serif",
+          position: "relative",
         }}
       >
+        {/* Portrait, right side */}
+        <img
+          src={photoSrc}
+          alt=""
+          width={380}
+          height={380}
+          style={{
+            position: "absolute",
+            right: "70px",
+            top: "125px",
+            borderRadius: "40px",
+            border: "4px solid #a78bfa",
+            objectFit: "cover",
+          }}
+        />
         {/* Top: label */}
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
           <div
@@ -55,7 +77,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontSize: "96px",
+              fontSize: "88px",
               fontWeight: 800,
               lineHeight: 1.05,
               backgroundImage: "linear-gradient(120deg, #a78bfa, #f472b6, #22d3ee)",

@@ -15,7 +15,7 @@ A modern, fully responsive developer portfolio built with **Next.js 16 (App Rout
 - **Responsive** — mobile-first layout with an animated mobile menu; honours `prefers-reduced-motion`.
 - **Project links** — every project card links to its live site; freelance work is badged.
 - **Full contact channels** — Email, WhatsApp, Phone, LinkedIn, Location (Maps), plus optional GitHub / X.
-- **Complete SEO** — rich metadata, canonical URL, Open Graph + Twitter cards, a dynamically-generated OG image, `robots.txt`, `sitemap.xml`, a web manifest, and JSON-LD structured data (`Person` + `WebSite`).
+- **Complete SEO** — rich metadata, canonical URL, Open Graph + large-image link-preview cards, a dynamically-generated OG image, `robots.txt`, `sitemap.xml`, a web manifest, and JSON-LD structured data (`Person` + `WebSite`).
 
 ---
 
@@ -79,7 +79,7 @@ Drop an image at `public/rahul-rajan.png` (or change `profile.photo`). If the fi
 
 ### Contact links (GitHub / X)
 
-`profile.github` and `profile.twitter` are empty by default. Set their full URLs (and `*Label`) in `app/data/resume.ts` and they appear automatically in the Contact section and footer. Empty entries are hidden.
+Set `profile.github` (full URL, plus `githubLabel`) in `app/data/resume.ts` and it appears automatically in the Contact section and footer. Leave it empty to hide it.
 
 ---
 
@@ -106,7 +106,7 @@ app/
 ├── layout.tsx             # metadata, JSON-LD, theme init, fonts
 ├── page.tsx               # page composition
 ├── globals.css            # theme tokens, animations, helpers
-├── opengraph-image.tsx    # dynamic OG/Twitter image
+├── opengraph-image.tsx    # dynamic link-preview image
 ├── robots.ts  sitemap.ts  manifest.ts
 ├── icon.png  apple-icon.png  favicon.ico
 public/                    # static assets (profile image, svgs)

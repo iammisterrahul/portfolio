@@ -42,8 +42,11 @@ export const metadata: Metadata = {
     "Node.js",
     "Blockchain Developer",
     "Portfolio",
+    "Bengaluru",
     "Kerala",
     "India",
+    "Remote",
+    "UAE",
   ],
   alternates: {
     canonical: "/",
@@ -64,7 +67,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: titleDefault,
     description,
-    creator: "@rahulrajan",
   },
   robots: {
     index: true,
@@ -104,7 +106,7 @@ const jsonLd = {
       jobTitle: profile.title,
       description: profile.summary,
       url: siteConfig.url,
-      image: `${siteConfig.url}${profile.photo}`,
+      image: `${siteConfig.url}${profile.photoOg}`,
       email: `mailto:${profile.email}`,
       telephone: profile.phone,
       address: {
@@ -113,7 +115,7 @@ const jsonLd = {
         addressRegion: profile.region,
         addressCountry: profile.country,
       },
-      sameAs: [profile.linkedin],
+      sameAs: [profile.linkedin, profile.github].filter(Boolean),
       knowsAbout: skills.flatMap((group) => group.items),
     },
     {
