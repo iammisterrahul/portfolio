@@ -35,7 +35,7 @@ export const profile = {
    * version. The doc must be shared as "Anyone with the link can view".
    * Leave empty to hide every "Download resume" button.
    */
-  resumeGoogleDoc: "",
+  resumeGoogleDoc: "https://docs.google.com/document/d/13YMRBCeBZDWqzmUqdL1bxHIPWvttm3FqNi-HDaoMBAE/edit",
 } as const;
 
 /** PDF download URL for the Google Docs resume, or "" when none is set. */
