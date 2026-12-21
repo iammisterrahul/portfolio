@@ -29,7 +29,8 @@ export default function Navbar() {
 
   // Scroll-spy: highlight the nav link for the section in view.
   useEffect(() => {
-    const ids = navLinks.map((l) => l.href.slice(1));
+    // "home" has no link: watching it clears the highlight back at the top.
+    const ids = ["home", ...navLinks.map((l) => l.href.slice(1))];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -101,7 +102,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label="Download resume (PDF, opens in a new tab)"
               title="Download resume"
-              className="hidden h-9 items-center gap-1.5 rounded-full border border-border-soft bg-card px-3 text-sm text-muted transition-colors hover:border-accent-1 hover:text-foreground sm:inline-flex"
+              className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-border-soft bg-card text-sm text-muted transition-colors hover:border-accent-1 hover:text-foreground lg:w-auto lg:px-3"
             >
               <DownloadIcon width={15} height={15} />
               <span className="hidden lg:inline">Resume</span>

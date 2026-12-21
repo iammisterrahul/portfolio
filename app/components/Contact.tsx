@@ -139,7 +139,16 @@ export default function Contact() {
                   {label}
                 </span>
                 <span className="max-w-full break-words text-sm font-medium [overflow-wrap:anywhere] transition-colors group-hover:text-accent-2">
-                  {value}
+                  {/* Let a long email wrap at the "@" rather than mid-word. */}
+                  {value.includes("@") ? (
+                    <>
+                      {value.slice(0, value.indexOf("@"))}
+                      <wbr />
+                      {value.slice(value.indexOf("@"))}
+                    </>
+                  ) : (
+                    value
+                  )}
                 </span>
                 {href.startsWith("http") && (
                   // Screen-reader-only, so the accessible name stays a superset
