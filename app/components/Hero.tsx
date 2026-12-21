@@ -54,7 +54,7 @@ export default function Hero() {
             Hi
             <span
               aria-hidden
-              className="animate-wave mx-1 inline-grid h-[0.8em] w-[0.8em] translate-y-[0.05em] place-items-center align-baseline text-accent-2"
+              className="animate-wave mx-1 inline-grid h-[0.8em] w-[0.8em] translate-y-[0.05em] place-items-center align-baseline text-accent-ink"
             >
               <HandWaveIcon width="100%" height="100%" strokeWidth={2.2} />
             </span>
@@ -68,7 +68,7 @@ export default function Hero() {
             <p className="mt-4 text-lg font-medium text-foreground/90 sm:text-2xl">
               {profile.title}
             </p>
-            <p className="mt-1 font-mono text-sm text-accent-2">{profile.stack}</p>
+            <p className="mt-1 font-mono text-sm text-accent-ink">{profile.stack}</p>
           </div>
 
           {/* Rotating "I build …" line. The animated copy is hidden from

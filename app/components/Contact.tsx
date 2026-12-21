@@ -82,7 +82,7 @@ export default function Contact() {
           <div className="animate-blob-1 pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-accent-2/30 blur-[80px]" />
           <div className="animate-blob-2 pointer-events-none absolute bottom-0 right-10 h-32 w-32 rounded-full bg-accent-3/20 blur-[70px]" />
 
-          <span className="relative font-mono text-xs uppercase tracking-[0.25em] text-accent-2">
+          <span className="relative font-mono text-xs uppercase tracking-[0.25em] text-accent-ink">
             Get in touch
           </span>
           <h2 className="relative mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">
@@ -132,13 +132,13 @@ export default function Contact() {
                 className="spotlight pop group flex min-w-0 flex-col min-[420px]:max-sm:last:odd:col-span-2 items-center gap-2 rounded-2xl border border-border-soft bg-card p-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent-1 sm:p-5"
                 style={{ "--i": i } as CSSProperties}
               >
-                <span className="icon-pop grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-2">
+                <span className="icon-pop grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-ink">
                   <Icon />
                 </span>
                 <span className="text-xs uppercase tracking-wider text-muted">
                   {label}
                 </span>
-                <span className="max-w-full break-words text-sm font-medium [overflow-wrap:anywhere] transition-colors group-hover:text-accent-2">
+                <span className="max-w-full break-words text-sm font-medium [overflow-wrap:anywhere] transition-colors group-hover:text-accent-ink">
                   {/* Let a long email wrap at the "@" rather than mid-word. */}
                   {value.includes("@") ? (
                     <>

@@ -17,7 +17,7 @@ export default function Skills() {
         {skills.map((group, i) => (
           <Reveal key={group.category} delay={i * 80} as="article">
             <div className="spotlight gradient-border glass h-full rounded-2xl border border-border-soft p-6 transition-transform duration-300 hover:-translate-y-1">
-              <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent-2">
+              <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent-ink">
                 <span className="h-px w-6 bg-gradient-to-r from-accent-1 to-accent-3" />
                 {group.category}
               </h3>

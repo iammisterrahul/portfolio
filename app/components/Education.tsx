@@ -11,7 +11,7 @@ export default function Education() {
           <Reveal key={edu.degree} delay={i * 100} as="article" variant={i % 2 ? "right" : "left"}>
             <div className="spotlight gradient-border glass group flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-soft p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
               <div className="flex min-w-0 items-center gap-4">
-                <span className="icon-pop grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-2">
+                <span className="icon-pop grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-1/20 to-accent-3/20 text-accent-ink">
                   <GraduationCapIcon width={22} height={22} />
                 </span>
                 <div className="min-w-0">
