@@ -84,7 +84,7 @@ export default function Projects() {
                 </span>
                 <div className="relative flex items-center gap-2">
                   {project.freelance && (
-                    <span className="rounded-full border border-accent-2/40 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-accent-2 backdrop-blur-sm">
+                    <span className="rounded-full border border-accent-2/40 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-accent-ink backdrop-blur-sm">
                       Freelance
                     </span>
                   )}
@@ -99,7 +99,7 @@ export default function Projects() {
               </div>
 
               <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <h3 className="text-lg font-semibold transition-colors group-hover:text-accent-2">
+                <h3 className="text-lg font-semibold transition-colors group-hover:text-accent-ink">
                   {project.name}
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">

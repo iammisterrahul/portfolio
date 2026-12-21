@@ -29,7 +29,7 @@ export default function Section({
     >
       <Reveal className="mb-10 max-w-2xl sm:mb-12">
         {eyebrow && (
-          <span className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-accent-2">
+          <span className="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-accent-ink">
             {index && <span className="text-muted">{index}</span>}
             <span
               aria-hidden

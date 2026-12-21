@@ -69,7 +69,7 @@ export default function ProfilePhoto({
             className={`animate-bob absolute ${pos} inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-background/90 px-3 py-1.5 font-mono text-xs font-medium text-foreground shadow-lg`}
             style={{ "--d": `${delay}ms` } as CSSProperties}
           >
-            <Icon width={13} height={13} className="text-accent-2" />
+            <Icon width={13} height={13} className="text-accent-ink" />
             {label}
           </span>
         ))}

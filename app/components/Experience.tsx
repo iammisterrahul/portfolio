@@ -40,7 +40,7 @@ export default function Experience() {
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="text-lg font-semibold">{job.role}</h3>
-                      <p className="text-accent-2">
+                      <p className="text-accent-ink">
                         {job.company}
                         {job.mode && (
                           <span className="text-muted"> · {job.mode}</span>
@@ -74,7 +74,7 @@ export default function Experience() {
       {earlierCareer.length > 0 && (
         <Reveal delay={60} className="mt-10">
           <div className="rounded-2xl border border-dashed border-border-soft p-5 sm:p-6">
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-2">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-ink">
               Earlier career · Operations
             </h3>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
@@ -84,7 +84,7 @@ export default function Experience() {
                     <p className="font-semibold">{job.role}</p>
                     <span className="font-mono text-xs text-muted">{job.period}</span>
                   </div>
-                  <p className="text-sm text-accent-2">
+                  <p className="text-sm text-accent-ink">
                     {job.company}
                     {job.mode && <span className="text-muted"> · {job.mode}</span>}
                   </p>
