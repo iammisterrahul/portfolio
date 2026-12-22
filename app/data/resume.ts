@@ -18,9 +18,9 @@ export const profile = {
   githubLabel: "github.com/iammisterrahul",
   /** Short intro for the hero; the full summary is in About. */
   tagline:
-    "5+ years building production web apps with React.js, Next.js and TypeScript: enterprise CRMs, SaaS products, an LLM platform MVP and a Web3 platform built from scratch. Former frontend team lead of 5 developers.",
+    "5+ years building production web apps with React.js, Next.js and TypeScript: enterprise CRMs, SaaS products, an LLM platform MVP and a Web3 platform frontend built from scratch. Former frontend team lead of 5 developers.",
   summary:
-    "Frontend developer with 5+ years of experience building production web apps with React.js, Next.js and TypeScript, including enterprise CRMs, SaaS products, an LLM platform MVP and a Web3 platform built from scratch. Former frontend team lead of 5 developers. Strong on reusable component architecture, API and payment integrations, and performance. Before software, 5 years in operations (shop-floor management, purchasing, inventory), which brings a practical, client- and deadline-focused approach.",
+    "Frontend developer with 5+ years of experience building production web apps with React.js, Next.js and TypeScript, including enterprise CRMs, SaaS products, an LLM platform MVP and a Web3 platform frontend built from scratch. Former frontend team lead of 5 developers. Strong on reusable component architecture, API and payment integrations, and performance. Before software, 5 years in operations (shop-floor management, purchasing, inventory), which brings a practical, client- and deadline-focused approach.",
   /**
    * Hero portrait, one per theme — the same photo on a dark and a light
    * background, so each blends into its own theme's frame.
@@ -198,7 +198,7 @@ export const experience: Experience[] = [
     mode: "Dubai, UAE (Onsite)",
     period: "Jun 2023 – Oct 2023",
     points: [
-      "Built mazi.game, a real-time Web3 gaming platform, from scratch, owning frontend and backend architecture (Next.js, Node.js).",
+      "Built the frontend of mazi.game, a real-time Web3 gaming platform, from scratch (Next.js).",
       "Implemented real-time interactions, wallet connections, NFT integration and on-chain operations, with a focus on security.",
     ],
   },
@@ -249,7 +249,8 @@ export type Project = {
   name: string;
   description: string;
   tags: string[];
-  url: string;
+  /** Live site. Omit when it is offline: the card then renders without a link. */
+  url?: string;
   /** Marks independent client/freelance work. */
   freelance?: boolean;
   /** Homepage screenshot in /public/projects (1600×1000). Omit to show the illustrated banner. */
@@ -316,9 +317,8 @@ export const projects: Project[] = [
   {
     name: "mazi.game",
     description:
-      "A real-time Web3 gaming platform built from scratch, with wallet connections, NFT integration and on-chain operations.",
-    tags: ["Web3.js", "NFT", "Node.js", "Next.js"],
-    url: "https://mazi.game/",
+      "Frontend of a real-time Web3 gaming platform, built from scratch with wallet connections, NFT integration and on-chain operations.",
+    tags: ["Next.js", "Web3.js", "NFT"],
   },
   {
     name: "Tonsto",

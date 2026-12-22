@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { projects } from "../data/resume";
 import Badge from "./ui/Badge";
@@ -15,6 +15,30 @@ function domainOf(url: string) {
   }
 }
 
+/** Links to the live site when there is one, otherwise a plain card. */
+function ProjectCard({
+  url,
+  className,
+  children,
+}: {
+  url?: string;
+  className: string;
+  children: ReactNode;
+}) {
+  return url ? (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {children}
+    </a>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+}
+
 /** Banner washes, cycled per card so the grid feels varied. */
 const banners = [
   "from-accent-1/45 via-accent-2/25 to-accent-3/45",
@@ -29,15 +53,13 @@ export default function Projects() {
       index="04"
       eyebrow="Selected work"
       title="Projects I've built"
-      description="A selection of platforms and products I've designed and engineered — click any card to visit the live site."
+      description="A selection of platforms and products I've designed and engineered — click a card to visit its live site."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {projects.map((project, i) => (
           <Reveal key={project.name} delay={(i % 3) * 100} as="article">
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <ProjectCard
+              url={project.url}
               className="tilt spotlight gradient-border glass group flex h-full flex-col overflow-hidden rounded-2xl border border-border-soft"
             >
               {/* Banner: the live site's screenshot when there is one,
@@ -88,13 +110,15 @@ export default function Projects() {
                       Freelance
                     </span>
                   )}
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-background/85 backdrop-blur-sm transition-colors group-hover:bg-foreground group-hover:text-background">
-                    <ArrowIcon
-                      width={15}
-                      height={15}
-                      className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
-                    />
-                  </span>
+                  {project.url && (
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-background/85 backdrop-blur-sm transition-colors group-hover:bg-foreground group-hover:text-background">
+                      <ArrowIcon
+                        width={15}
+                        height={15}
+                        className="-rotate-45 transition-transform duration-300 group-hover:rotate-0"
+                      />
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -114,19 +138,23 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 border-t border-border-soft pt-4 font-mono text-xs text-muted transition-colors group-hover:text-accent-3">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-3 opacity-60" />
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-accent-3" />
+                {project.url && (
+                  <span className="mt-4 inline-flex items-center gap-1.5 border-t border-border-soft pt-4 font-mono text-xs text-muted transition-colors group-hover:text-accent-3">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-3 opacity-60" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-accent-3" />
+                    </span>
+                    {domainOf(project.url)}
                   </span>
-                  {domainOf(project.url)}
-                </span>
+                )}
               </div>
 
               {/* Announced by screen readers; keeps the accessible name a
                   superset of the visible text (WCAG 2.5.3 Label in Name). */}
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+              {project.url && (
+                <span className="sr-only">(opens in a new tab)</span>
+              )}
+            </ProjectCard>
           </Reveal>
         ))}
       </div>
